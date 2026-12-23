@@ -1,0 +1,5 @@
+*.e
+*.o
+a.out
+docs/html/
+docs/latex/
