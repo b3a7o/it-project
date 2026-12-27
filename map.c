@@ -140,3 +140,58 @@ void map_print(Map map, int castaway_row, int castaway_col){
         "Lighthouse          l             L\n"
     );
 }
+
+void map_reveal(Map *map, int row, int col){
+    if (row < 0 || row >= MAP_SIZE || col < 0 || col >= MAP_SIZE) {
+        return; // Check if the coordinates are within bounds
+    }
+
+    if (map->grid[row][col].state == TILE_HIDDEN) {
+        map->grid[row][col].state = TILE_REVEALED; // Reveal the tile
+    }
+}
+
+void map_reveal_all(Map *map){
+    for(int i = 0; i < MAP_SIZE; i++){
+        for(int j = 0; j < MAP_SIZE; j++){
+            map_reveal(map, i, j); // Reveal all tiles
+        }
+        // The function is wrote like this because if we simply set the state of the tile
+        // to revealed, all the tiles the user already visited will be set to revealed,
+        // and we want to keep them as visited. we can do this using the function map_reveal,
+        // which checks if the tile is hidden before revealing it.
+        // We didn't rewrite the "if" function because of the principle "DRY" (Don't Repeat Yourself)
+    }
+}
+
+void map_reveal_around(Map *map, int row, int col){
+    for(int i = -1; i <= 1; i++){
+        for(int j = -1; j <= 1; j++){
+            if (i != 0 || j != 0) { // Exclude the center tile
+                map_reveal(map, row + i, col + j); // Reveal the surrounding tiles
+            }
+        }
+    }
+}
+
+static void reveal_path_recursive(Map *map, int row, int col, int checked[MAP_SIZE][MAP_SIZE]){
+    if (row < 0 || row >= MAP_SIZE || col < 0 || col >= MAP_SIZE 
+        || checked[row][col] == 1 
+        || map->grid[row][col].terrain != TERRAIN_PATH) {
+        return; // Check if the coordinates are within bounds, if the tile has already been checked, or if it's not a path tile
+    }
+
+    checked[row][col] = 1; // Mark the tile as checked
+    map_reveal(map, row, col); // Reveal the tile
+
+    reveal_path_recursive(map, row - 1, col, checked); // Up
+    reveal_path_recursive(map, row + 1, col, checked); // Down
+    reveal_path_recursive(map, row, col - 1, checked); // Left
+    reveal_path_recursive(map, row, col + 1, checked); // Right
+}
+
+void map_reveal_path(Map *map, int row, int col){
+    int checked[MAP_SIZE][MAP_SIZE] = {0}; // Array to keep track of checked tiles
+
+    reveal_path_recursive(map, row, col, checked);
+}
