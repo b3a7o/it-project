@@ -18,7 +18,7 @@ int map_find(Map map, Terrain terrain, int *row, int *col){
 }
 
 void map_generate(Map *map){
-      
+
     // Random generation of the map
     for(int i = 0; i < MAP_SIZE; i++){
         for(int j = 0; j < MAP_SIZE; j++){
@@ -86,4 +86,57 @@ void map_generate(Map *map){
         map->grid[row][col].terrain = TERRAIN_SPRING; // Set the spring position
     }
 
+}
+
+void map_print(Map map, int castaway_row, int castaway_col){
+    printf("    ");
+    for(int i = 0; i < MAP_SIZE; i++){
+        printf("%d ", i);
+    }
+    printf("\n");
+    for(int i = 0; i < MAP_SIZE; i++){
+        printf("  %d ", i);
+        for(int j = 0; j < MAP_SIZE; j++){
+            if(i == castaway_row && j == castaway_col){
+                printf("# "); // Print the castaway position
+            } else if (map.grid[i][j].state == TILE_HIDDEN) {
+                printf("? "); // Print the unknown tiles
+            } else {
+                char symbol;
+                int visited = (map.grid[i][j].state == TILE_VISITED);
+                switch (map.grid[i][j].terrain) {
+                    case TERRAIN_BEACH: symbol = visited ? 'B' : 'b'; break;
+                    case TERRAIN_FOREST: symbol = visited ? 'F' : 'f'; break;
+                    case TERRAIN_SWAMP: symbol = visited ? 'P' : 'p'; break;
+                    case TERRAIN_HILL: symbol = visited ? 'C' : 'c'; break;
+                    case TERRAIN_SPRING: symbol = visited ? 'O' : 'o'; break;
+                    case TERRAIN_PATH: symbol = visited ? '=' : '-'; break;
+                    case TERRAIN_CAMP: symbol = '@'; break;
+                    case TERRAIN_SHIPWRECK: symbol = visited ? 'R' : 'r'; break;
+                    case TERRAIN_CAVE: symbol = visited ? 'G' : 'g'; break;
+                    case TERRAIN_DEN: symbol = visited ? 'T' : 't'; break;
+                    case TERRAIN_LIGHTHOUSE: symbol = visited ? 'L' : 'l'; break;
+                    default: symbol = '?'; break;
+                }
+                printf("%c ", symbol);
+            }
+        }
+        printf("\n");
+    }
+    printf("\n");
+
+    printf("Legend:\n"
+        "#  Castaway     @  Camp     ?  Hidden\n"
+        "TERRAIN          REVEALED      VISITED\n\n"
+        "Beach               b             B\n"
+        "Forest              f             F\n"
+        "Swamp               p             P\n"
+        "Hill                c             C\n"
+        "Spring              o             O\n"
+        "Path                -             =\n"
+        "Shipwreck           r             R\n"
+        "Coral Cave          g             G\n"
+        "Jaguar's Den        t             T\n"
+        "Lighthouse          l             L\n"
+    );
 }
