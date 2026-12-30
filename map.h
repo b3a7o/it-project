@@ -7,7 +7,8 @@
 #define MAP_CAMP_ROW 4
 #define MAP_CAMP_COL 4 // Position row-column of the camp
 
-typedef enum {
+typedef enum
+{
     TERRAIN_BEACH,
     TERRAIN_FOREST,
     TERRAIN_SWAMP,
@@ -21,18 +22,21 @@ typedef enum {
     TERRAIN_LIGHTHOUSE
 } Terrain; // Enum for the different types of terrain
 
-typedef enum {
+typedef enum
+{
     TILE_HIDDEN,
     TILE_REVEALED,
     TILE_VISITED
-} TileState; // Enum for the different states of a tile 
+} TileState; // Enum for the different states of a tile
 
-typedef struct {
+typedef struct
+{
     Terrain terrain;
     TileState state;
 } Tile; // Structure representing a tile on the map
 
-typedef struct {
+typedef struct
+{
     Tile grid[MAP_SIZE][MAP_SIZE];
 } Map; // Structure representing the map
 
